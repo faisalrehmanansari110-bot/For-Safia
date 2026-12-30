@@ -1,0 +1,1 @@
+window.editable=false;window.gift={photos:[],tracks:["faisal.mp3"],film:"movie.mp4"};
