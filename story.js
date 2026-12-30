@@ -10,7 +10,8 @@ el('open').onclick=()=>{wished=false;startIntro(0)}
 function startIntro(n){
 resetStory()
 if(n===3)return show(0)
-shell('intro','<div id="scene"><div class="dedication">FOR SAFIA</div><p>'+opening[n]+'</p><button class="primary" id="go">Next</button></div>')
+shell('intro','<div id="scene"><div class="dedication">FOR SAFIA</div><p>'+opening[n]+'</p><div class="intro-nav"><button id="introPrev">'+(n?'Previous':'Back to cover')+'</button><button class="primary" id="go">Next</button></div></div>')
+el('introPrev').onclick=()=>n?startIntro(n-1):book.close()
 el('go').onclick=()=>startIntro(n+1)
 later(()=>startIntro(n+1),4900)
 }
@@ -20,6 +21,9 @@ if(i<0)i=0
 step=0
 render(i)
 const box=el('inside'),next=el('next')
+const prev=el('prev')
+prev.textContent=i===0?'Back to cover':'Previous'
+prev.onclick=()=>i===0?book.close():show(i-1)
 function advance(){if(i===11){book.close();return}show(i+1)}
 next.textContent=i===11?'Replay':'Next'
 next.onclick=i===11?()=>el('open').click():advance
